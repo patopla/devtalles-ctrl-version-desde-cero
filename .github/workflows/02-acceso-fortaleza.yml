@@ -3,7 +3,7 @@
 name: Acceso a la fortaleza prohibida
 
 # Controls when the workflow will run
-on: push
+on: workflow_dispatch
 
 jobs:
     acceso-a-la-base:
@@ -18,3 +18,18 @@ jobs:
                 ls -la
                 echo ""
                 echo "X ¿pero qué pasó? no hay nada"
+
+            - name: 'Brainiac desbloquea la bóveda'
+              uses: actions/chackout@v4
+
+            - name: 'Ahora sí, vamos a ver los planes'
+              run: |
+                echo "Buscar los archivos de la Legión"
+                echo "===================="
+                ls -la
+                echo "OK Funciona!!"
+                echo "Planes:"
+                ls planes/
+                echo "Villanos"
+                echo "Inteligencia:"
+                ls inteligencia/
