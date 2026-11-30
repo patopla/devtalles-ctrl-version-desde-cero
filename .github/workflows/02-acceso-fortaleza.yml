@@ -1,35 +1,34 @@
-# This is a basic workflow to help you get started with Actions
-
 name: Acceso a la fortaleza prohibida
 
-# Controls when the workflow will run
 on: workflow_dispatch
 
 jobs:
-    acceso-a-la-base:
-        runs-on: ubuntu-latest
+  acceso-a-la-base:
+    runs-on: ubuntu-latest
 
-        steps:
-            - name: El agente llega a la fortaleza
-              run: |
-                echo "Agente ${{ github.actor}} llega a la fortaleza"
-                echo "===================="
-                echo "Buscar los archivos de la legión"
-                ls -la
-                echo ""
-                echo "X ¿pero qué pasó? no hay nada"
+    steps:
+      - name: El agente llega a la fortaleza
+        env:
+          ACTOR: ${{ github.actor }}
+        run: |
+          echo "Agente $ACTOR llega a la fortaleza"
+          echo "===================="
+          echo "Buscar los archivos de la legión"
+          ls -la
+          echo ""
+          echo "X ¿pero qué pasó? no hay nada"
 
-            - name: 'Brainiac desbloquea la bóveda'
-              uses: actions/checkout@v4
+      - name: Brainiac desbloquea la bóveda
+        uses: actions/checkout@v4
 
-            - name: 'Ahora sí, vamos a ver los planes'
-              run: |
-                echo "Buscar los archivos de la Legión"
-                echo "===================="
-                ls -la
-                echo "OK Funciona!!"
-                echo "Planes:"
-                ls planes/
-                echo "Villanos"
-                echo "Inteligencia:"
-                ls inteligencia/
+      - name: Ahora sí, vamos a ver los planes
+        run: |
+          echo "Buscar los archivos de la Legión"
+          echo "===================="
+          ls -la
+          echo "OK Funciona!!"
+          echo "Planes:"
+          ls -la planes/ 2>/dev/null || echo "(sin carpeta planes/)"
+          echo "Villanos:"
+          echo "Inteligencia:"
+          ls -la inteligencia/ 2>/dev/null || echo "(sin carpeta inteligencia/)"
